@@ -403,37 +403,43 @@ type PropsWithDefaults<DataPointType = any, DataValueType = any> = RequiresDefau
   typeof yAxisDefaultProps
 >;
 
+export function getYAxisSettings(
+  props: PropsWithDefaults,
+): Omit<YAxisSettings, 'type'> & { type: AxisDomainTypeInput } {
+  return {
+    interval: props.interval,
+    id: props.yAxisId,
+    scale: props.scale,
+    type: props.type,
+    domain: props.domain,
+    allowDataOverflow: props.allowDataOverflow,
+    dataKey: props.dataKey,
+    allowDuplicatedCategory: props.allowDuplicatedCategory,
+    allowDecimals: props.allowDecimals,
+    tickCount: props.tickCount,
+    padding: props.padding,
+    includeHidden: props.includeHidden,
+    reversed: props.reversed,
+    ticks: props.ticks,
+    width: props.width,
+    orientation: props.orientation,
+    mirror: props.mirror,
+    hide: props.hide,
+    unit: props.unit,
+    name: props.name,
+    angle: props.angle,
+    minTickGap: props.minTickGap,
+    tick: props.tick,
+    tickFormatter: props.tickFormatter,
+    niceTicks: props.niceTicks,
+  };
+}
+
 const YAxisSettingsDispatcher = <DataPointType, DataValueType>(outsideProps: Props<DataPointType, DataValueType>) => {
   const props: PropsWithDefaults<DataPointType, DataValueType> = resolveDefaultProps(outsideProps, yAxisDefaultProps);
   return (
     <>
-      <SetYAxisSettings
-        interval={props.interval}
-        id={props.yAxisId}
-        scale={props.scale}
-        type={props.type}
-        domain={props.domain}
-        allowDataOverflow={props.allowDataOverflow}
-        dataKey={props.dataKey}
-        allowDuplicatedCategory={props.allowDuplicatedCategory}
-        allowDecimals={props.allowDecimals}
-        tickCount={props.tickCount}
-        padding={props.padding}
-        includeHidden={props.includeHidden}
-        reversed={props.reversed}
-        ticks={props.ticks}
-        width={props.width}
-        orientation={props.orientation}
-        mirror={props.mirror}
-        hide={props.hide}
-        unit={props.unit}
-        name={props.name}
-        angle={props.angle}
-        minTickGap={props.minTickGap}
-        tick={props.tick}
-        tickFormatter={props.tickFormatter}
-        niceTicks={props.niceTicks}
-      />
+      <SetYAxisSettings {...getYAxisSettings(props)} />
       <YAxisImpl {...props} />
     </>
   );

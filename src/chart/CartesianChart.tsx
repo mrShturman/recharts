@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { forwardRef } from 'react';
+import { StaticCartesianChart } from './StaticCartesianChart';
 import { ChartOptions } from '../state/optionsSlice';
 import { RechartsStoreProvider } from '../state/RechartsStoreProvider';
 import { ChartDataContextProvider } from '../context/chartDataContext';
@@ -61,6 +62,10 @@ export const CartesianChart = forwardRef<SVGSVGElement, CartesianChartOptions>(f
     tooltipPayloadSearcher,
     eventEmitter: undefined,
   };
+
+  if (rootChartProps.isPDF) {
+    return <StaticCartesianChart options={options} props={rootChartProps} ref={ref} />;
+  }
 
   return (
     <RechartsStoreProvider preloadedState={{ options }} reduxStoreName={categoricalChartProps.id ?? chartName}>

@@ -1721,6 +1721,7 @@ export interface EventThrottlingProps {
 
 export interface CartesianChartProps<DataPointType = unknown>
   extends BaseChartProps<DataPointType>, EventThrottlingProps {
+  isPDF?: boolean;
   /**
    * The gap between two bar categories, which can be a percent value or a fixed value.
    *

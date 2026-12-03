@@ -1,5 +1,7 @@
 import * as React from 'react';
 import { useLayoutEffect, useRef } from 'react';
+import { useIsPDF } from '../context/PDFContext';
+import { StaticZIndexLayers } from './StaticZIndexLayers';
 import { useAppDispatch, useAppSelector } from '../state/hooks';
 import { registerZIndexPortalElement, unregisterZIndexPortalElement } from '../state/zIndexSlice';
 import { selectAllRegisteredZIndexes } from './zIndexSelectors';
@@ -21,6 +23,10 @@ function ZIndexSvgPortal({ zIndex, isPanorama }: { zIndex: number; isPanorama: b
 
 export function AllZIndexPortals({ children, isPanorama }: { children?: React.ReactNode; isPanorama: boolean }) {
   const allRegisteredZIndexes: ReadonlyArray<number> | undefined = useAppSelector(selectAllRegisteredZIndexes);
+  const isPDF = useIsPDF();
+  if (isPDF) {
+    return <StaticZIndexLayers>{children}</StaticZIndexLayers>;
+  }
 
   if (!allRegisteredZIndexes || allRegisteredZIndexes.length === 0) {
     return children;

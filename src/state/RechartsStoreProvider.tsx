@@ -10,9 +10,10 @@ type RechartsStoreProviderProps = {
   children: ReactNode;
   preloadedState?: Partial<RechartsRootState>;
   reduxStoreName?: string;
+  store?: Store<RechartsRootState, Action>;
 };
 
-export function RechartsStoreProvider({ preloadedState, children, reduxStoreName }: RechartsStoreProviderProps) {
+export function RechartsStoreProvider({ preloadedState, children, reduxStoreName, store }: RechartsStoreProviderProps) {
   const isPanorama = useIsPanorama();
   /*
    * Why the ref? Redux official documentation recommends to use store as a singleton,
@@ -39,7 +40,7 @@ export function RechartsStoreProvider({ preloadedState, children, reduxStoreName
   }
 
   if (storeRef.current == null) {
-    storeRef.current = createRechartsStore(preloadedState, reduxStoreName);
+    storeRef.current = store ?? createRechartsStore(preloadedState, reduxStoreName);
   }
 
   // @ts-expect-error React-Redux types demand that the context internal value is not null, but we have that as default.

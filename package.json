@@ -1,5 +1,5 @@
 {
-  "name": "recharts",
+  "name": "recharts-pdf",
   "version": "3.11.3",
   "description": "React charts",
   "main": "lib/index.js",
@@ -81,15 +81,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/recharts/recharts.git"
+    "url": "git+https://github.com/mrShturman/recharts.git"
   },
   "author": {
     "name": "recharts group"
   },
   "bugs": {
-    "url": "https://github.com/recharts/recharts/issues"
+    "url": "https://github.com/mrShturman/recharts/issues"
   },
-  "homepage": "https://github.com/recharts/recharts",
+  "homepage": "https://github.com/mrShturman/recharts",
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
     "react-dom": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",

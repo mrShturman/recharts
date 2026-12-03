@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
+import { useIsPDF } from '../context/PDFContext';
 import { noop } from '../util/DataUtils';
 import { resolveDefaultProps } from '../util/resolveDefaultProps';
 import { createEasingFunction, EasingInput } from './easing';
@@ -52,7 +53,8 @@ export function JavascriptAnimate(outsideProps: JavascriptAnimateProps) {
 
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const isActive = isActiveProp === 'auto' ? !Global.isSsr && !prefersReducedMotion : isActiveProp;
+  const isPDF = useIsPDF();
+  const isActive = !isPDF && (isActiveProp === 'auto' ? !Global.isSsr && !prefersReducedMotion : isActiveProp);
 
   const animationController = useAnimationController(props.animationController);
   const [style, setStyle] = useState<number | string>(isActive ? from : to);

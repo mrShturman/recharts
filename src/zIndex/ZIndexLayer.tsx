@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useIsPDF } from '../context/PDFContext';
+import { StaticZIndexLayer } from './StaticZIndexLayers';
 import { useAppDispatch, useAppSelector } from '../state/hooks';
 import { selectZIndexPortalElement } from './zIndexSelectors';
 import { registerZIndexPortal, unregisterZIndexPortal } from '../state/zIndexSlice';
@@ -56,6 +58,7 @@ type ZIndexLayerProps = {
  * @public
  */
 export function ZIndexLayer({ zIndex, children }: ZIndexLayerProps) {
+  const isPDF = useIsPDF();
   /*
    * If we are outside of chart, then we can't rely on the zIndex portal state,
    * so we just render normally.
@@ -66,7 +69,7 @@ export function ZIndexLayer({ zIndex, children }: ZIndexLayerProps) {
    * Also, if zIndex is 0, we render normally without portals,
    * because 0 is the default layer that does not need a portal.
    */
-  const shouldRenderInPortal = isInChartContext && zIndex !== undefined && zIndex !== 0;
+  const shouldRenderInPortal = !isPDF && isInChartContext && zIndex !== undefined && zIndex !== 0;
 
   const isPanorama = useIsPanorama();
 
@@ -146,6 +149,10 @@ export function ZIndexLayer({ zIndex, children }: ZIndexLayerProps) {
       registered.clear();
     };
   }, [dispatch]);
+
+  if (isPDF) {
+    return <StaticZIndexLayer zIndex={zIndex}>{children}</StaticZIndexLayer>;
+  }
 
   if (!shouldRenderInPortal) {
     return children;

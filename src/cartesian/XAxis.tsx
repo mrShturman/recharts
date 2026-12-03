@@ -385,37 +385,43 @@ type PropsWithDefaults<DataPointType = any, DataValueType = any> = RequiresDefau
   typeof xAxisDefaultProps
 >;
 
+export function getXAxisSettings(
+  props: PropsWithDefaults,
+): Omit<XAxisSettings, 'type'> & { type: AxisDomainTypeInput } {
+  return {
+    allowDataOverflow: props.allowDataOverflow,
+    allowDecimals: props.allowDecimals,
+    allowDuplicatedCategory: props.allowDuplicatedCategory,
+    angle: props.angle,
+    dataKey: props.dataKey,
+    domain: props.domain,
+    height: props.height,
+    hide: props.hide,
+    id: props.xAxisId,
+    includeHidden: props.includeHidden,
+    interval: props.interval,
+    minTickGap: props.minTickGap,
+    mirror: props.mirror,
+    name: props.name,
+    orientation: props.orientation,
+    padding: props.padding,
+    reversed: props.reversed,
+    scale: props.scale,
+    tick: props.tick,
+    tickCount: props.tickCount,
+    tickFormatter: props.tickFormatter,
+    ticks: props.ticks,
+    type: props.type,
+    unit: props.unit,
+    niceTicks: props.niceTicks,
+  };
+}
+
 const XAxisSettingsDispatcher = <DataPointType, DataValueType>(outsideProps: Props<DataPointType, DataValueType>) => {
   const props: PropsWithDefaults<DataPointType, DataValueType> = resolveDefaultProps(outsideProps, xAxisDefaultProps);
   return (
     <>
-      <SetXAxisSettings
-        allowDataOverflow={props.allowDataOverflow}
-        allowDecimals={props.allowDecimals}
-        allowDuplicatedCategory={props.allowDuplicatedCategory}
-        angle={props.angle}
-        dataKey={props.dataKey}
-        domain={props.domain}
-        height={props.height}
-        hide={props.hide}
-        id={props.xAxisId}
-        includeHidden={props.includeHidden}
-        interval={props.interval}
-        minTickGap={props.minTickGap}
-        mirror={props.mirror}
-        name={props.name}
-        orientation={props.orientation}
-        padding={props.padding}
-        reversed={props.reversed}
-        scale={props.scale}
-        tick={props.tick}
-        tickCount={props.tickCount}
-        tickFormatter={props.tickFormatter}
-        ticks={props.ticks}
-        type={props.type}
-        unit={props.unit}
-        niceTicks={props.niceTicks}
-      />
+      <SetXAxisSettings {...getXAxisSettings(props)} />
       <XAxisImpl {...props} />
     </>
   );
