@@ -25,6 +25,7 @@
   ],
   "scripts": {
     "prepare": "husky || true",
+    "prepublishOnly": "npm run build",
     "prebuild": "npm run omnidoc",
     "build": "npm run build-types && npm run build-cjs && npm run build-es6 && npm run build-umd && npm run test-build-output",
     "build-cjs": "rimraf lib && cross-env NODE_ENV=commonjs babel ./src -d lib --extensions '.js,.ts,.tsx'",
